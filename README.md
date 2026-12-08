@@ -1,8 +1,13 @@
-﻿# TaskFlow — Dynamic CRUD Task Dashboard (Progree Internship — Task 3)
+﻿# TaskFlow — Full-Stack Task Management Dashboard
 
-A full-stack asynchronous task management dashboard built with Vanilla JavaScript, HTML5/CSS3, Node.js/Express, and MySQL.
+An asynchronous full-stack task management platform engineered with Vanilla JavaScript, HTML5/CSS3, Node.js/Express, and MySQL.
 
-## Features
-- Full CRUD mutations (Create, Read, Update, Delete) persisted in MySQL
-- Asynchronous frontend connected via `async/await` `fetch()` calls
-- Real-time status filtering, search, and live summary metrics
+## Architecture & Features
+- **RESTful CRUD API:** Supports Create, Read, Update, completion toggling, and Delete operations backed by a relational MySQL database.
+- **Asynchronous Client:** Connects to Express endpoints via `async/await` `fetch()` calls with instant status filtering, keyword search, and live summary metrics.
+- **Zero-Config Schema:** Automatically provisions the `progree_tasks` database and `tasks` table on startup.
+
+## Tech Stack
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
+- **Backend:** Node.js, Express
+- **Database:** MySQL
