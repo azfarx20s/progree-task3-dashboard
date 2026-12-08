@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow | Dynamic CRUD Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <span class="brand">TaskFlow<span class="dot">.</span></span>
+        <span class="badge-mono">PROGREE // TASK 03</span>
+      </div>
+      <div class="db-indicator" id="apiStatus">
+        <span class="pulse-dot"></span>
+        <span>MySQL Connected</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dashboard">
+    <section class="stats-grid" aria-label="Task Summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong class="stat-value" id="statPending">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">In Progress</span>
+        <strong class="stat-value" id="statProgress">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong class="stat-value" id="statCompleted">0</strong>
+      </article>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="panel create-panel">
+        <span class="mono-kicker">// NEW_ENTRY</span>
+        <h2>Create Task</h2>
+        <form id="createTaskForm" class="task-form">
+          <div class="field">
+            <label for="taskTitle">Title *</label>
+            <input
+              type="text"
+              id="taskTitle"
+              name="title"
+              placeholder="e.g., Build REST API endpoints"
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="taskDescription">Description</label>
+            <textarea
+              id="taskDescription"
+              name="description"
+              rows="3"
+              placeholder="Add implementation notes or acceptance criteria..."
+            ></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority" name="priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="taskStatus">Status</label>
+              <select id="taskStatus" name="status">
+                <option value="Pending" selected>Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="createSubmitBtn">
+            + Add Task
+          </button>
+        </form>
+      </aside>
+
+      <section class="feed-section" aria-label="Task Board">
+        <div class="controls-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter by status">
+            <button type="button" class="filter-btn active" data-status="All">All</button>
+            <button type="button" class="filter-btn" data-status="Pending">Pending</button>
+            <button type="button" class="filter-btn" data-status="In Progress">In Progress</button>
+            <button type="button" class="filter-btn" data-status="Completed">Completed</button>
+          </div>
+
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search tasks..."
+            aria-label="Search tasks"
+          />
+        </div>
+
+        <div id="feedbackBanner" class="feedback-banner" role="status" hidden></div>
+
+        <div id="tasksGrid" class="tasks-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="editModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-kicker">// MUTATE_RECORD</span>
+          <h2 id="editModalTitle">Edit Task</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          &times;
+        </button>
+      </div>
+
+      <form id="editTaskForm" class="task-form">
+        <input type="hidden" id="editTaskId" />
+
+        <div class="field">
+          <label for="editTitle">Title *</label>
+          <input type="text" id="editTitle" maxlength="150" required />
+        </div>
+
+        <div class="field">
+          <label for="editDescription">Description</label>
+          <textarea id="editDescription" rows="3"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="editPriority">Priority</label>
+            <select id="editPriority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="editStatus">Status</label>
+            <select id="editStatus">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
